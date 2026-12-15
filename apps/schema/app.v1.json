@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-apps/schema/app.v1.json",
+  "title": "工作台清单",
+  "description": "定义 DeepSeek Harness「工作台」插件里的一份工作台清单。清单放在 apps/ 目录下，构建时合并成界面与预设。",
+  "type": "object",
+  "required": ["version", "apps"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "本清单遵循的 schema 地址。"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "清单格式版本，当前为 1.0.0。"
+    },
+    "publisher": {
+      "$ref": "#/$defs/publisher",
+      "description": "这份清单由谁维护。第三方接入时填自己的信息。"
+    },
+    "apps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "工作台列表。",
+      "items": { "$ref": "#/$defs/app" }
+    }
+  },
+  "$defs": {
+    "publisher": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 40, "description": "名称，会显示在详情页。" },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "英文标识，用于区分来源。"
+        },
+        "homepage": { "type": "string", "format": "uri", "description": "主页地址。" },
+        "contact": { "type": "string", "description": "联系方式。" },
+        "license": { "type": "string", "description": "许可协议。" }
+      }
+    },
+    "app": {
+      "type": "object",
+      "required": ["id", "name", "tag", "summary", "persona"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 32,
+          "description": "工作台标识，kebab-case，全局唯一。预设 id 由此派生为 app-<id>。"
+        },
+        "name": { "type": "string", "minLength": 2, "maxLength": 20, "description": "名称，左侧导航与卡片上显示。" },
+        "tag": { "type": "string", "minLength": 2, "maxLength": 8, "description": "一句话定位，两到四个字。" },
+        "summary": { "type": "string", "minLength": 8, "maxLength": 60, "description": "卡片摘要，一句话说清这个工作台做什么。" },
+        "persona": { "type": "string", "minLength": 10, "description": "人设前缀，写进预设的系统提示。说清角色、给答案的顺序、缺数据时怎么讲。" },
+        "prompt": { "type": "string", "description": "详情页「配置」里展示的提示词，不填则回落到 persona。" },
+        "category": { "type": "string", "maxLength": 12, "description": "分类，用于分组，缺省「其他」。" },
+        "order": { "type": "integer", "minimum": 1, "maximum": 999, "description": "排序，越小越靠前。" },
+        "featured": { "type": "boolean", "description": "是否在面板上突出展示。" },
+        "icon": {
+          "type": "string",
+          "enum": [
+            "arrow-left",
+            "arrow-up-right",
+            "building",
+            "chart-column",
+            "chart-no-axes-column-increasing",
+            "chevron-down",
+            "layout-grid",
+            "message-square",
+            "message-square-check",
+            "pen-line",
+            "plus",
+            "search",
+            "send",
+            "sparkle",
+            "target",
+            "user-round",
+            "user-round-plus",
+            "user-round-search",
+            "users"
+          ],
+          "description": "图标名，取值来自包内图标表。"
+        },
+        "avatar": { "type": "string", "description": "圆形头像图片路径，相对包根，缺省 assets/avatars-72/<id>.png。" },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "主题色，六位十六进制。"
+        },
+        "templateId": { "type": ["string", "null"], "description": "关联的模板标识，没有则留空。" },
+        "publisher": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "维护者标识，对应清单顶层 publisher.id。一份清单里来自不同维护者时逐条标明。"
+        },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["fs", "skill", "bash"] },
+          "minItems": 1,
+          "description": "工具集。读写文件用 fs，调用技能用 skill，执行命令用 bash。不确定就别开 bash。"
+        },
+        "skillIds": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "description": "本工作台用哪几个随包技能，取值来自包内 skills/。空数组表示不带技能。"
+        },
+        "externalSkills": {
+          "type": "array",
+          "description": "不在本包内、需要另外安装的技能，仅作说明，不影响挂载。",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+              "name": { "type": "string", "minLength": 2 },
+              "source": { "type": "string", "description": "从哪来，例如某个插件的名字。" }
+            }
+          }
+        },
+        "knowledge": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "额外挂载的技能目录，用于本包没有的资料。"
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "技能的业务名称，给人看，与 skillIds 对位。"
+        },
+        "connectors": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "依赖的连接器名称，装与授权在插件管理界面完成。"
+        },
+        "faqs": {
+          "type": "array",
+          "description": "详情页常见问题。",
+          "items": {
+            "type": "object",
+            "required": ["label", "prompt"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "minLength": 2, "maxLength": 20 },
+              "prompt": { "type": "string", "minLength": 10 }
+            }
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "description": "能做什么，每条按「分组：要点」写。"
+        },
+        "limits": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "description": "边界，缺数据时该怎么讲也写这里。"
+        },
+        "cardTags": {
+          "type": "array",
+          "maxItems": 2,
+          "items": { "type": "string", "minLength": 2, "maxLength": 6 },
+          "description": "卡片上那两颗短标签，最多两个。"
+        },
+        "modes": {
+          "type": "array",
+          "description": "三层入口：业务 → 场景 → 提问。配了就用它，与 starters 二选一。",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "scenes"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+              "title": { "type": "string", "minLength": 2, "maxLength": 12 },
+              "icon": { "type": "string", "description": "图标名，取值同 app.icon。" },
+              "default": { "type": "boolean", "description": "是否为默认展开的那组。" },
+              "scenes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["id", "title", "questions"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+                    "title": { "type": "string", "minLength": 2, "maxLength": 16 },
+                    "questions": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "required": ["label", "prompt"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "label": { "type": "string", "minLength": 2, "maxLength": 24 },
+                          "prompt": { "type": "string", "minLength": 10 }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "starters": {
+          "type": "array",
+          "description": "扁平入口，每条一条提问。没有 modes 时必填。",
+          "items": {
+            "type": "object",
+            "required": ["label", "prompt"],
+            "additionalProperties": false,
+            "properties": {
+              "group": { "type": "string", "description": "所属分组名。" },
+              "label": { "type": "string", "minLength": 2, "maxLength": 24 },
+              "prompt": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

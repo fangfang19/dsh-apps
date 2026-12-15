@@ -1,0 +1,409 @@
+/* 数据分析与可视化默认主题令牌 · 可直接复制进 <style> 使用 · 无外部依赖
+   用法：复制本文件进 HTML，自由组织结构与内容，主题只管观感。
+   架构：三层令牌 Primitive→Semantic→Component（W3C DTCG / Ant / Material3）。
+   主题支持三档相互独立切换（可任意组合，互不冲突）：
+     · 配色方案：浅色 / 暗色        → 改 <html data-theme="dark">
+     · 品牌主色：默认主色 / 客户换色 → 改 <html data-brand="client-a">
+     · 信息密度：舒适 / 紧凑        → 改 <html data-density="compact">
+   本文件分【L0 原语】【L1 语义=默认主题】【叠加层】【基础】【组件原语】【可选外壳原语】【响应式】。 */
+
+/* ════════════════════════════════════════════════════════════
+   L0 · PRIMITIVE 原语（原始调色板与刻度，稳定不变，组件禁止直接引用）
+   风险恒橙、新增恒蓝，不随生成变化（沿用既有好规则）
+   ════════════════════════════════════════════════════════════ */
+:root{
+  /* 品牌与状态基色 */
+  --c-brand:#2D60E0; --c-positive:#19B98C; --c-risk:#EB7954; --c-neutral:#8593A8;
+  --c-brand-soft:#EAF0FF; --c-positive-soft:#E6F6F0; --c-risk-soft:#FCEDE6; --c-neutral-soft:#EEF1F6;
+  --c-brand-hover:#244FB8;
+
+  /* 中性灰阶（供语义层映射到 浅/暗） */
+  --g-0:#FFFFFF; --g-50:#F4F7FC; --g-100:#EEF1F6; --g-200:#E4EAF3; --g-300:#DDE5F2;
+  --g-500:#66758C; --g-700:#3A4A66; --g-900:#172033; --g-950:#0F1622; --g-900s:#18202E;
+
+  /* 主题无关：字体族 */
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+
+  /* 主题无关：字号阶梯（模块化比例，仅这 7 档；组件一律引用，禁止散写 font-size）
+     参考 UI Lab / Material3 / 主流设计系统：用命名角色而非散落像素 */
+  --fs-caption:12px;  /* 元信息、导航组、徽标、表注 */
+  --fs-body:14px;     /* 默认 UI 文字、正文、导航、按钮、表格 */
+  --fs-md:16px;       /* 卡片标题、logo、较大正文 */
+  --fs-lg:18px;       /* 章节标题 */
+  --fs-xl:22px;       /* 顶栏标题 */
+  --fs-2xl:28px;      /* 报告页主标题 */
+  --fs-display:30px;  /* 大号指标数字 */
+  /* 词云专用三档（离散分档，不按词频连续缩放——连续缩放会让同页出现十几种字号） */
+  --fs-wc-1:14px; --fs-wc-2:17px; --fs-wc-3:20px;
+
+  /* 主题无关：行高（标题紧、正文舒） */
+  --lh-tight:1.3;
+  --lh-body:1.6;
+
+  /* 主题无关：间距阶梯（8 的倍数，统一呼吸感；data-density 可覆写） */
+  --sp-1:8px; --sp-2:12px; --sp-3:16px; --sp-4:20px; --sp-5:24px; --sp-6:32px; --sp-7:40px;
+
+  /* 主题无关：圆角、控件高度、层级（data-density 可覆写 --radius / --control-h） */
+  --radius:12px; --radius-sm:8px; --radius-lg:14px;
+  --control-h:38px;   /* 输入框 / 按钮 / 下拉统一高度，避免控件大小不一 */
+  --shadow-sm:0 1px 2px rgba(23,32,51,.04);
+  --shadow:0 2px 8px rgba(23,32,51,.06);
+
+  --maxw:1200px;           /* 内容最大宽（复杂看板可用 --maxw:none 铺满） */
+}
+
+/* ════════════════════════════════════════════════════════════
+   L1 · SEMANTIC 语义令牌（主题契约 = 默认主题 wshoto 浅色）
+   内容/结构/版式由上游决定；这些只描述「观感意图」。
+   换肤只改这一层，组件与上游代码零改动。
+   ════════════════════════════════════════════════════════════ */
+:root, [data-theme="wshoto"]{
+  --bg:var(--g-50);              /* 页面背景（浅灰蓝，不用纯白铺大面） */
+  --card:var(--g-0);             /* 卡片底（纯白仅用于内容卡） */
+  --text:var(--g-900);           /* 正文 */
+  --muted:var(--g-500);          /* 次级文字 */
+  --border:var(--g-200);         /* 边框/分隔线 */
+  --source-bg:var(--c-brand-soft);/* 来源/口径条底 */
+  --surface-2:#F5F7FB;           /* 表头/次级填充 */
+  --hover:#F9FBFF;               /* 行悬停 */
+  --line:var(--g-300);           /* 页头/文档分隔线 */
+  --line-brand:#DCE6FF;          /* 重点区品牌分隔线 */
+  --track:#F0F4FA;               /* 进度条轨道 */
+  --text-soft:var(--g-700);      /* 来源条/摘要次级文字 */
+  --on-accent:#FFFFFF;           /* 主色按钮上的文字 */
+}
+
+/* ════════════════════════════════════════════════════════════
+   叠加层 A · 暗色主题（仅覆写语义层，组件零改动；可与品牌/密度叠加）
+   ════════════════════════════════════════════════════════════ */
+[data-theme="dark"]{
+  --bg:var(--g-950);
+  --card:var(--g-900s);
+  --text:#E6EAF0;
+  --muted:#9AA7BC;
+  --border:#2A3548;
+  --source-bg:#1B2740;
+  --surface-2:#1E2738;
+  --hover:#222C40;
+  --line:#2A3548;
+  --line-brand:#2A3548;
+  --track:#222C40;
+  --text-soft:#A9B4C6;
+}
+
+/* ════════════════════════════════════════════════════════════
+   叠加层 B · 品牌强调（[data-brand] 叠加，绝不 fork 组件样式）
+   换客户主色只需改这几个派生值，组件全用 --c-brand 自动跟随
+   ════════════════════════════════════════════════════════════ */
+[data-brand="client-a"]{ --c-brand:#7A5CFF; --c-brand-soft:#EFEAFF; --c-brand-hover:#6648E0; }
+
+/* ════════════════════════════════════════════════════════════
+   叠加层 C · 密度（正交轴，可与暗色组合；收紧间距/圆角/行高）
+   ════════════════════════════════════════════════════════════ */
+[data-density="compact"]{ --sp-3:12px; --sp-4:14px; --sp-5:16px; --radius:10px; --control-h:32px; --fs-body:13px; --lh-body:1.5; }
+
+/* ════════════════════════════════════════════════════════════
+   基础（Base）—— 极薄，只设全局观感，不规定布局
+   ════════════════════════════════════════════════════════════ */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs-body)/var(--lh-body) var(--font-sans);transition:background .2s,color .2s}
+a{color:var(--c-brand);text-decoration:none}
+:focus-visible{outline:2px solid var(--c-brand);outline-offset:2px;border-radius:4px}
+main,.page{max-width:var(--maxw);margin:auto;padding:var(--sp-5) var(--sp-4)}
+
+/* 页头（单栏报告常用，复杂看板可不用，由 .topbar 替代） */
+header.doc{border-bottom:1px solid var(--line);margin-bottom:var(--sp-5);padding:var(--sp-2) 0 var(--sp-5)}
+header.doc .brand{color:var(--c-brand);font-size:var(--fs-caption);font-weight:600;letter-spacing:.5px}
+h1{font-size:var(--fs-2xl);line-height:var(--lh-tight);letter-spacing:-.3px;margin:var(--sp-3) 0 var(--sp-1)}
+header.doc>p{color:var(--muted);margin:0}
+header.doc .period{color:var(--muted);font-size:var(--fs-caption);margin-top:var(--sp-1)}
+
+/* 来源 / 口径条 */
+.source{padding:var(--sp-2) var(--sp-3);background:var(--source-bg);border-radius:var(--radius-sm);margin-bottom:var(--sp-5);font-size:var(--fs-body);color:var(--text-soft)}
+.source b{color:var(--text)}
+
+/* ════════════════════════════════════════════════════════════
+   组件原语（Component primitives）—— 可选，套令牌即得统一观感
+   上游用哪种、用不用，由上游定；这里只提供「现成皮肤」
+   ════════════════════════════════════════════════════════════ */
+/* 卡片 / 章节容器 */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--pad,var(--sp-5));margin-bottom:var(--sp-3);min-width:0;box-shadow:var(--shadow-sm)}
+.muted{color:var(--muted);font-size:var(--fs-caption)}
+.brand{color:var(--c-brand);font-weight:600}
+
+/* 章节标题（左侧蓝色竖条，仅样式，不强制章节结构） */
+.section-title{font-size:var(--fs-lg);line-height:var(--lh-tight);margin:0 0 var(--sp-3);display:flex;align-items:center;gap:var(--sp-2);font-weight:650}
+.section-title:before{content:"";width:3px;height:16px;background:var(--c-brand);border-radius:2px;flex:none}
+/* 卡片标题（统一入口）：同页所有卡片标题只用这一个类，避免 h4 内联 / .section-title 混用导致字号不齐 */
+.card-title{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:650;color:var(--text);margin:0 0 var(--sp-3)}
+
+/* 指标卡 */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-4) var(--sp-5)}
+.metric .label{color:var(--muted);font-size:var(--fs-caption)}
+.metric strong{font-size:var(--fs-display);line-height:1.2;display:inline-block;margin:var(--sp-1) 6px 0 0;font-variant-numeric:tabular-nums;font-weight:650}
+.metric .unit{color:var(--muted);font-size:var(--fs-body)}
+
+/* 重点观察区（浅蓝底，仅样式） */
+.summary{background:var(--source-bg);border:1px solid var(--line-brand);border-radius:var(--radius-lg);padding:var(--sp-5);margin-bottom:var(--sp-5)}
+.summary .eyebrow{color:var(--c-brand);font-size:var(--fs-caption);letter-spacing:.08em;font-weight:600;text-transform:uppercase}
+.summary h3{font-size:var(--fs-md);line-height:var(--lh-tight);margin:7px 0;color:var(--text);font-weight:650}
+.summary p{font-size:var(--fs-body);color:var(--text-soft);margin:0;line-height:var(--lh-body)}
+
+/* 表格（表头浅灰、行底边框、悬停浅蓝；长表可包 .table-wrap 横向滚动） */
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums;font-size:var(--fs-body)}
+th{background:var(--surface-2);color:var(--muted);font-weight:500}
+th,td{padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:hover{background:var(--hover)}
+
+/* 分页条（长表明细用；翻页与筛选联动，导出始终针对筛选结果全集而非当前页） */
+.pager{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4);border-top:1px solid var(--border);background:var(--card)}
+.pager .pinfo{color:var(--muted);font-size:var(--fs-caption);font-variant-numeric:tabular-nums}
+.pager .pbtns{display:flex;align-items:center;gap:4px}
+.pager .spacer{flex:1}
+.pager .ellipsis{color:var(--muted);font-size:var(--fs-caption);padding:0 2px}
+.pager button{font:inherit;font-size:var(--fs-caption);min-width:30px;height:28px;padding:0 8px;border:1px solid var(--border);background:var(--card);color:var(--text-soft);border-radius:var(--radius-sm);cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--c-brand);color:var(--c-brand)}
+.pager button:disabled{opacity:.45;cursor:not-allowed}
+.pager button.cur{background:var(--c-brand);border-color:var(--c-brand);color:#fff;font-weight:600}
+.pager select{height:28px;font:inherit;font-size:var(--fs-caption);padding:0 6px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card);color:var(--text-soft);cursor:pointer}
+
+/* 徽标 / 状态点（状态色由语义令牌驱动） */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-caption);padding:3px 10px;border-radius:999px;line-height:1.3}
+.badge.brand{background:var(--c-brand-soft);color:var(--c-brand)}
+.badge.positive{background:var(--c-positive-soft);color:var(--c-positive)}
+.badge.risk{background:var(--c-risk-soft);color:var(--c-risk)}
+.badge.neutral{background:var(--c-neutral-soft);color:var(--c-neutral)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.brand{background:var(--c-brand)} .dot.positive{background:var(--c-positive)}
+.dot.risk{background:var(--c-risk)} .dot.neutral{background:var(--c-neutral)}
+
+/* 图表辅助类（可选，手写图表时复用；不强制图表库） */
+.chart-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);align-items:stretch;margin-bottom:var(--sp-3)}
+.chart-row.single{grid-template-columns:minmax(0,1fr)}
+.bar-row{display:grid;grid-template-columns:120px 1fr 56px;gap:12px;align-items:center;margin:18px 0;font-size:var(--fs-body)}
+.bar-row .track{height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+/* 图表事实卡（fact card）：每张图下方的事实行，与图形同源同一次计算产出。
+   作用：解读时可引用的数字只来自这里，杜绝"图一个数、文一个数"。 */
+.fact{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:var(--fs-caption);color:var(--muted);line-height:1.7;font-variant-numeric:tabular-nums}
+.fact b{color:var(--text-soft);font-weight:600}
+.fact .sep{color:var(--border);margin:0 8px}
+
+/* 解读块（结论 → 证据 → 边界）与口径/假设清单 */
+.readout{background:var(--source-bg);border:1px solid var(--line-brand);border-radius:var(--radius-sm);padding:var(--sp-3);margin-top:12px;font-size:var(--fs-body);color:var(--text-soft);line-height:var(--lh-body)}
+.readout .tag{display:inline-block;font-size:var(--fs-caption);color:var(--c-brand);font-weight:600;margin-right:8px}
+.assume{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--c-neutral);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3);font-size:var(--fs-body);color:var(--text-soft);line-height:var(--lh-body)}
+.assume .tag{display:inline-block;font-size:var(--fs-caption);color:var(--c-neutral);font-weight:600;margin-right:8px}
+
+/* 北极星提示（KPI 卡区上方，点明"这一个看板只回答的一个问题"） */
+.kpi-hint{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-caption);color:var(--c-brand);background:var(--c-brand-soft);border-radius:var(--radius-sm);padding:6px 12px;margin-bottom:var(--sp-2)}
+.kpi-hint b{font-weight:600}
+/* 页脚口径（统计窗口 / 过滤条件 / 基准定义 / 边界声明；口径不一致是看板第一杀手） */
+.boundary{background:var(--source-bg);border:1px solid var(--line-brand);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);font-size:var(--fs-caption);color:var(--text-soft);line-height:var(--lh-body);margin-top:var(--sp-4)}
+.boundary ul{margin:6px 0 0;padding-left:18px}
+.boundary li{margin:4px 0}
+
+/* 对比基准线（每图必带基准：均值 / 目标 / 同期；没有基准的图只是数字陈列） */
+.line-chart .mean{stroke:var(--c-neutral);stroke-width:1.5;stroke-dasharray:6 4;opacity:.85}
+.line-chart .mean-lbl{font-size:var(--fs-caption);fill:var(--c-neutral)}
+.bar-row .track{position:relative}
+.bar-row .mean{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--c-neutral);opacity:.8;z-index:1}
+.bar-row .track>.mean{top:0;bottom:0}
+.chart-note{font-size:var(--fs-caption);color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:6px}
+.chart-note .sw{width:14px;height:2px;background:var(--c-neutral);display:inline-block;flex:none}
+
+/* 构成：100% 堆叠条（不用多饼并排；一眼看占比，不做多角度重复） */
+.stack-bar{display:flex;height:28px;border-radius:6px;overflow:hidden;background:var(--track);margin:6px 0 10px}
+.stack-bar>span{display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:#fff;white-space:nowrap;overflow:hidden}
+.stack-bar>span.brand{background:var(--c-brand)}
+.stack-bar>span.positive{background:var(--c-positive)}
+.stack-bar>span.risk{background:var(--c-risk)}
+.stack-bar>span.neutral{background:var(--c-neutral)}
+.stack-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:var(--fs-caption);color:var(--muted);margin-top:10px}
+.stack-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+
+/* 漏斗：流程递减（阶段宽度递减 + 环节转化率，口径一致才可信） */
+.funnel{margin-top:4px}
+.fn-row{display:grid;grid-template-columns:104px 1fr 132px;gap:12px;align-items:center;margin-bottom:10px;font-size:var(--fs-body)}
+.fn-row .fn-track{height:26px;display:flex;justify-content:center;background:transparent}
+.fn-row .fn-bar{height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:var(--fs-caption);min-width:44px;background:var(--c-brand)}
+.fn-row .fn-bar.positive{background:var(--c-positive)}
+.fn-row .fn-bar.neutral{background:var(--c-neutral)}
+.fn-row .fn-bar.risk{background:var(--c-risk)}
+.fn-row .fn-rate{color:var(--muted);font-size:var(--fs-caption);font-variant-numeric:tabular-nums}
+
+/* 趋势折线图（时间序列：用折线展示趋势，比堆叠条形图更适合看波动/峰值/周期） */
+.line-chart{position:relative;height:260px;width:100%}
+.line-chart svg{display:block;width:100%;height:100%;overflow:visible}
+.line-chart .axis{stroke:var(--border);stroke-width:1}
+.line-chart .grid{stroke:var(--border);stroke-opacity:.5;stroke-dasharray:3 3}
+.line-chart .line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.line-chart .line.customer{stroke:var(--c-brand)}
+.line-chart .line.employee{stroke:var(--c-positive)}
+.line-chart .area{fill-opacity:.12}
+.line-chart .area.customer{fill:var(--c-brand)}
+.line-chart .area.employee{fill:var(--c-positive)}
+.line-chart .dot{stroke-width:2;fill:var(--card)}
+.line-chart .dot.customer{stroke:var(--c-brand)}
+.line-chart .dot.employee{stroke:var(--c-positive)}
+.line-chart .lbl,.line-chart .axis-lbl{font-size:var(--fs-caption);fill:var(--muted)}
+.line-chart .legend{display:flex;gap:16px;justify-content:center;margin-top:12px;color:var(--muted);font-size:var(--fs-caption)}
+.line-chart .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.bar-row .track>div{height:100%;background:var(--c-brand);border-radius:5px}
+.donut{width:160px;height:160px;border-radius:50%;margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:var(--fs-caption);margin-top:12px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+/* 会话热度 · 星期×时段 网格热力图（CSS Grid 固定方格 + 离散分级 + 纯 CSS tooltip，零 JS 依赖）
+   配色采用品牌蓝单色阶 5 档（lvl0 空 → lvl4 最深），按数据百分位自适应分桶，比连续插值更稳定、更易读；
+   低档深字、高档白字，保证对比度；hover 用 data-tip 纯 CSS 浮层，不依赖脚本库。 */
+.hm-grid{display:grid;grid-template-columns:46px repeat(24,minmax(20px,1fr));gap:3px;width:100%}
+.hm-corner{grid-column:1}
+.hm-h,.hm-day{font-size:var(--fs-caption);color:var(--muted);display:flex;align-items:center}
+.hm-h{justify-content:center;height:18px}
+.hm-day{justify-content:flex-end;padding-right:8px;font-weight:500}
+.hm-cell{position:relative;display:flex;align-items:center;justify-content:center;min-height:26px;border-radius:4px;font-size:0;background:var(--track)}
+.hm-cell.lvl-1{background:#D9E3FB;color:var(--text)}
+.hm-cell.lvl-2{background:#A9C0F3;color:var(--text)}
+.hm-cell.lvl-3{background:#5B82E8;color:#fff}
+.hm-cell.lvl-4{background:#2D60E0;color:#fff}
+.hm-cell:hover{outline:2px solid var(--c-brand);outline-offset:-2px;z-index:2}
+.hm-cell:hover::after{content:attr(data-tip);position:absolute;bottom:135%;left:50%;transform:translateX(-50%);background:var(--g-900);color:#fff;font-size:var(--fs-caption);padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:10;box-shadow:var(--shadow)}
+.hm-legend{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:var(--fs-caption);color:var(--muted)}
+.hm-legend .sw{width:14px;height:14px;border-radius:3px}
+
+/* 关键词词云 · flex 标签云（pill 风格，按词频 sqrt 平衡缩放，3 档配色，稳定不重叠、可访问）
+   字号归一化后映射 rem 区间，并用平方根压平极值，避免单个大词独大；颜色随权重分档（hi/mid/lo）。 */
+.wordcloud2{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;padding:18px 0;min-height:160px}
+.wc{display:inline-flex;align-items:baseline;gap:5px;font-weight:600;line-height:1.2;padding:5px 13px;border-radius:999px;cursor:default;transition:transform .15s,background .15s,box-shadow .15s}
+/* 词云只分三档字号 + 三档配色；次数不印在标签上，改由 title 悬停给出（避免数字压过字号权重） */
+.wc-lo{font-size:var(--fs-wc-1);background:var(--surface-2);color:var(--muted)}
+.wc-mid{font-size:var(--fs-wc-2);background:var(--c-neutral-soft);color:var(--text-soft)}
+.wc-hi{font-size:var(--fs-wc-3);background:var(--c-brand-soft);color:var(--c-brand)}
+.wc:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+
+/* 操作区：按钮 / 搜索 / 下拉 / 工具栏（保留查询·导出·筛选等交互；上游有则套样式，无则不强加） */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--control-h);font:inherit;font-size:var(--fs-body);padding:0 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--c-brand);border-color:var(--c-brand);color:var(--on-accent)}
+.btn-primary:hover{background:var(--c-brand-hover);border-color:var(--c-brand-hover)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--c-brand)}
+
+/* 搜索框：内联放大镜 + 弹性输入 + 清除按钮 + 焦点态（appearance 自由，不依赖外部图标字体） */
+.search{display:inline-flex;align-items:center;gap:8px;height:var(--control-h);padding:0 10px 0 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);transition:border-color .15s,box-shadow .15s}
+.search svg{width:16px;height:16px;color:var(--muted);flex:none}
+.search input{flex:1;min-width:140px;border:0;outline:0;background:transparent;font:inherit;font-size:var(--fs-body);color:var(--text);padding:0}
+.search:focus-within{border-color:var(--c-brand);box-shadow:0 0 0 3px var(--c-brand-soft)}
+.search .clear{display:none;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0;font-size:18px;line-height:1}
+.search.has-value .clear{display:inline-flex}
+
+/* 下拉框：appearance:none 去除系统箭头 + 自定义 SVG 箭头，消除「贴右边」 */
+.select{position:relative;display:inline-flex;align-items:center}
+.select select{appearance:none;-webkit-appearance:none;-moz-appearance:none;height:var(--control-h);padding:0 34px 0 12px;font:inherit;font-size:var(--fs-body);border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card);color:var(--text);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.select select:focus-visible{border-color:var(--c-brand);box-shadow:0 0 0 3px var(--c-brand-soft)}
+.select svg{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted);pointer-events:none}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:var(--sp-3)}
+.toolbar .spacer{margin-left:auto}
+
+footer.doc{text-align:center;color:var(--c-neutral);font-size:var(--fs-caption);padding:var(--sp-3);margin-top:var(--sp-5)}
+
+/* ════════════════════════════════════════════════════════════
+   可选布局/导航原语（Layout & Navigation primitives）
+   仅当上游需要复杂看板（侧边栏菜单、锚点定位、标签页…）时取用。
+   这些是「布局皮肤」，不是布局规定——上游可用可不用，可改结构，主题令牌照常生效。
+   ════════════════════════════════════════════════════════════ */
+
+/* 应用外壳：侧边栏 + 顶栏 + 内容（经典后台看板骨架，按需取用） */
+.app-shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.app-shell>.sidebar{background:var(--card);border-right:1px solid var(--border);padding:var(--sp-4) var(--sp-3);position:sticky;top:0;height:100vh;overflow:auto}
+.app-shell>.content{min-width:0;padding:0}
+
+/* 侧边栏菜单（可分组；结构由上游定，这里只给观感；图标用内联 SVG，不依赖图标字体） */
+.sidebar .brand{display:flex;align-items:center;gap:10px;margin-bottom:var(--sp-5)}
+.sidebar .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--c-brand);color:var(--on-accent);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sidebar .brand-name{font-size:var(--fs-md);font-weight:700;color:var(--text);line-height:1.2}
+.sidebar .nav-group{font-size:var(--fs-caption);color:var(--muted);margin:var(--sp-4) 0 var(--sp-1) 8px;letter-spacing:.04em}
+.sidebar a.nav{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);color:var(--muted);font-size:var(--fs-body);font-weight:500;margin-bottom:2px}
+.sidebar a.nav:hover{background:var(--c-brand-soft);color:var(--c-brand)}
+.sidebar a.nav:hover .ic,.sidebar a.nav.active .ic{color:var(--c-brand)}
+.sidebar a.nav.active{background:var(--c-brand-soft);color:var(--c-brand);font-weight:600}
+.sidebar a.nav .ic{width:18px;height:18px;flex:none;color:var(--muted)}
+
+/* 顶栏（标题 + 搜索 + 导出；可替代单栏页头） */
+.topbar{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-5);background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.topbar h1{font-size:var(--fs-xl);line-height:var(--lh-tight);margin:0}
+.topbar .spacer{margin-left:auto;display:flex;gap:10px;align-items:center}
+
+/* 锚点导航（页内跳转 + 滚动高亮，scroll-spy；结构由上游定） */
+.anchor-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--sp-4)}
+.anchor-nav a{padding:6px 14px;border:1px solid var(--border);border-radius:999px;font-size:var(--fs-body);color:var(--muted);background:var(--card)}
+.anchor-nav a:hover{color:var(--c-brand);border-color:var(--c-brand)}
+.anchor-nav a.active{background:var(--c-brand);border-color:var(--c-brand);color:var(--on-accent)}
+
+/* 标签页（tab；切换逻辑由上游 JS 提供，这里只给观感） */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:var(--sp-4)}
+.tabs button{font:inherit;font-size:var(--fs-body);padding:10px 16px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--c-brand)}
+.tabs button.active{color:var(--c-brand);border-bottom-color:var(--c-brand);font-weight:600}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* 面板网格（监控墙 / 多图并列；列数由上游定，这里给观感与响应式） */
+.panel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.panel-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-4);box-shadow:var(--shadow-sm)}
+.panel h4{margin:0 0 var(--sp-2);font-size:var(--fs-md);color:var(--text);font-weight:650}
+
+/* 折叠/手风琴（可选，长内容分组用） */
+details.fold{border:1px solid var(--border);border-radius:var(--radius);padding:0 var(--sp-4);margin-bottom:var(--sp-3);background:var(--card)}
+details.fold>summary{cursor:pointer;padding:var(--sp-3) 0;font-weight:600;color:var(--text)}
+details.fold[open]>summary{border-bottom:1px solid var(--border);margin-bottom:var(--sp-3)}
+
+/* 模拟数据角标 */
+.demo{display:inline-flex;align-items:center;color:#966400;background:#FFF0C2;border-radius:5px;padding:3px 10px;font-size:var(--fs-caption);margin-left:8px}
+
+/* ════════════════════════════════════════════════════════════
+   v2 新增图表原语（可选，分布 / 关系 / 多维 / 置信带）
+   与既有原语同样只引用语义令牌；上游手写 SVG/HTML 时复用，不强制库。
+   字体一律走令牌（见 T5.4），不散写 font-size。
+   ════════════════════════════════════════════════════════════ */
+/* 箱线图容器：多组并排共用 Y 轴；盒须与离群点由上游 SVG 绘制 */
+.boxplot{display:flex;align-items:flex-end;gap:var(--sp-4);height:260px;padding:var(--sp-3) 0}
+.boxplot .bp-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.boxplot .bp-cap{font-size:var(--fs-caption);color:var(--muted);margin-top:var(--sp-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* 直方图：等宽柱（柱数由上游定）；纵轴频数/密度 */
+.hist{display:flex;align-items:flex-end;gap:2px;height:220px;padding:var(--sp-3) 0}
+.hist .bar{flex:1;background:var(--c-brand);border-radius:3px 3px 0 0;min-width:0;opacity:.85}
+.hist .bar:hover{opacity:1}
+.hist .bp-cap{font-size:var(--fs-caption);color:var(--muted)}
+/* 散点图容器：点阵与回归线由上游 SVG 绘制；给出统一描边/强调色 */
+.scatter{position:relative;width:100%;height:300px}
+.scatter svg{display:block;width:100%;height:100%;overflow:visible}
+.scatter .pt{fill:var(--c-brand);fill-opacity:.65;stroke:var(--card);stroke-width:1}
+.scatter .pt.outlier{fill:var(--c-risk);fill-opacity:.9}
+.scatter .reg{stroke:var(--c-risk);stroke-width:2;stroke-dasharray:6 4;fill:none}
+.scatter .axis{stroke:var(--border);stroke-width:1}
+.scatter .lbl{font-size:var(--fs-caption);fill:var(--muted)}
+/* 雷达图容器：多边形由上游 SVG 绘制（多轴须先标准化） */
+.radar{position:relative;width:100%;height:320px;max-width:420px;margin:auto}
+.radar svg{display:block;width:100%;height:100%;overflow:visible}
+.radar .grid-poly{fill:none;stroke:var(--border);stroke-opacity:.6}
+.radar .axis-line{stroke:var(--border);stroke-width:1}
+.radar .series{fill:var(--c-brand);fill-opacity:.15;stroke:var(--c-brand);stroke-width:2}
+.radar .series.alt{fill:var(--c-positive);fill-opacity:.15;stroke:var(--c-positive)}
+.radar .axis-lbl{font-size:var(--fs-caption);fill:var(--muted)}
+/* 置信带：折线两侧低透明度同色填充（上游 SVG 绘制 path 即可），给出语义色约定 */
+.ci-band{fill:var(--c-brand);fill-opacity:.12}
+.ci-band.alt{fill:var(--c-positive);fill-opacity:.12}
+
+/* ════════════════════════════════════════════════════════════
+   响应式（密度是用户设置，不是哲学；只给兜底，不强制版式）
+   ════════════════════════════════════════════════════════════ */
+@media(max-width:1100px){.panel-grid,.panel-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+  .app-shell{grid-template-columns:1fr}.app-shell>.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border)}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-row,.panel-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){.metrics{grid-template-columns:1fr}}

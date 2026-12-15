@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "name": "customer-risk-review",
+ "display_name": "客户投诉与流失风险排查",
+ "description": "按客户排查投诉、退款、差评、竞品、退群等风险信号，输出风险等级、证据链、处理状态、责任人与下一步动作。",
+ "decision_questions": [
+  "哪些客户有投诉/退款/流失风险，风险等级和证据是什么？",
+  "问题处理到哪一步、谁负责？",
+  "下一步动作是什么、时限是什么？"
+ ],
+ "dimension": "customer",
+ "data_modes": [
+  "messages"
+ ],
+ "evidence_mode": "per_field",
+ "conversation_types": [
+  "single",
+  "group"
+ ],
+ "metrics": [
+  "message_count",
+  "conversation_count",
+  "customer_message_count",
+  "employee_message_count",
+  "active_days",
+  "first_active_time",
+  "last_active_time"
+ ],
+ "semantic_fields": [
+  {
+   "name": "risk_signals",
+   "description": "投诉、退款、差评、竞品、退群等风险信号（含客户原话）",
+   "evidence_required": true
+  },
+  {
+   "name": "risk_level",
+   "description": "风险等级（高/中/低）与判断依据",
+   "evidence_required": true
+  },
+  {
+   "name": "issue_status",
+   "description": "问题当前状态：未处理/处理中/已解决/已升级",
+   "evidence_required": true
+  },
+  {
+   "name": "handler",
+   "description": "当前跟进人与责任是否明确（未约定写未约定）",
+   "evidence_required": true
+  },
+  {
+   "name": "suggested_action",
+   "description": "建议动作与时限（未约定时限写未约定）",
+   "evidence_required": true
+  }
+ ]
+}

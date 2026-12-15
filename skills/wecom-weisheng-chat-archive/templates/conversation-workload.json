@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "name": "conversation-workload",
+ "display_name": "员工会话活跃度",
+ "description": "按员工统计发送量、客户互动、会话覆盖、活跃天数和消息类型；同时支持正文与专区元数据，不执行语义分析。",
+ "dimension": "employee",
+ "data_modes": [
+  "messages",
+  "metadata"
+ ],
+ "evidence_mode": "per_field",
+ "conversation_types": [
+  "single",
+  "group"
+ ],
+ "metrics": [
+  "conversation_count",
+  "single_conversation_count",
+  "group_conversation_count",
+  "customer_message_count",
+  "employee_message_count",
+  "employee_active_days",
+  "employee_first_active_time",
+  "employee_last_active_time",
+  "employee_message_type_distribution"
+ ],
+ "semantic_fields": [],
+ "decision_questions": [
+  "员工工作量是否均衡，谁偏少/偏多？",
+  "客户互动比例如何，是否偏重单聊或群聊？",
+  "谁的活跃量级异常，需要关注？"
+ ]
+}

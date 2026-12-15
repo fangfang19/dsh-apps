@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题
+    url: https://github.com/fangfang19/dsh-apps/security/advisories/new
+    about: 发现安全问题请走私密渠道，不要开公开 issue
+  - name: 清单怎么写
+    url: https://github.com/fangfang19/dsh-apps/blob/main/docs/publishing.md
+    about: 字段写法、会被拦住的错误、技能怎么带
+  - name: 怎么参与
+    url: https://github.com/fangfang19/dsh-apps/blob/main/CONTRIBUTING.md
+    about: 改清单、动代码、提交前自查

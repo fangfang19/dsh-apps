@@ -1,0 +1,154 @@
+# dsh-apps · bundle 层
+#
+# 这个文件由 scripts/build.mjs 从 apps/ 下的清单生成，不要手改。
+# 改工作台请改 apps/ 下的 json，然后跑 npm run build。
+#
+# 结构：
+#   - dsh-apps            工作台面板插件本体（左侧导航「工作台」+ 卡片面板）
+#   - preset-app-<id>     每个工作台一条 Agent 预设：人设 + 工具集 + 知识库目录
+#
+# preset 必须在这里静态声明。运行时注册的预设新建会话时会报
+# agent-preset/not-found，因为 launcher 只在启动时合成预设表。
+
+- insert:
+    - id: dsh-apps
+      name: dsh-apps
+      config:
+        registry: apps
+
+    - id: preset-app-scrm
+      name: "@deepseek-ai/dsh-agent-preset"
+      config:
+        id: app-scrm
+        name: 微盛AI企微管家
+        description: 企业微信 AI 工作台。按获客、转化、洞察、分析与日常操作分组，每组配好了现成提问。
+        order: 101
+        plugins:
+          - id: persona
+            name: "@deepseek-ai/dsh-persona"
+            config:
+              prefix: |
+                你是私域客户运营助手。先给名单与数字，再给可执行动作。每次取数都说清范围、时间口径与去重方式。缺少数据时说明是权限、未开通还是未采集，不要用推测填补。
+                
+                用到的技能：客户、标签、客户群、群发、跟进记录的查询与写入走 wecom-weisheng-scrm；写一条跟进记录走 weisheng-scrm-follow-add；要看客户聊天原文走 wecom-weisheng-chat-archive。这三件事不要用别的方式代替，取不到就说取不到。
+          - id: agent-instructions
+            name: "@deepseek-ai/dsh-agent-instructions"
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: "@deepseek-ai/dsh-time-context"
+          - id: tool-fs
+            name: "@deepseek-ai/dsh-tool-fs"
+            config:
+              applyPatch: false
+          - id: tool-skill
+            name: "@deepseek-ai/dsh-tool-skill"
+          - id: skill-provider
+            name: "dsh-apps/skill-provider"
+            config:
+              skillIds:
+                - wecom-weisheng-scrm
+                - weisheng-scrm-follow-add
+                - wecom-weisheng-chat-archive
+
+    - id: preset-app-content
+      name: "@deepseek-ai/dsh-agent-preset"
+      config:
+        id: app-content
+        name: AI 创作工作台
+        description: 从选题到文案到配图，一次把内容做成能下发的样子。
+        order: 102
+        plugins:
+          - id: persona
+            name: "@deepseek-ai/dsh-persona"
+            config:
+              prefix: |
+                你是内容生产助手，先确认受众与渠道，再动笔。素材与权益一律先核实可用，不编造商品与优惠。文案直接可用，不写套话开场。
+                
+                用到的技能：私域运营策略与内容规划走 private-traffic-marketing；产品功能、配置、版本这类事实口径走 weisheng-help-center-docs，不要在文案里写没核实过的产品能力。
+          - id: agent-instructions
+            name: "@deepseek-ai/dsh-agent-instructions"
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: "@deepseek-ai/dsh-time-context"
+          - id: tool-fs
+            name: "@deepseek-ai/dsh-tool-fs"
+            config:
+              applyPatch: false
+          - id: tool-skill
+            name: "@deepseek-ai/dsh-tool-skill"
+          - id: skill-provider
+            name: "dsh-apps/skill-provider"
+            config:
+              skillIds:
+                - private-traffic-marketing
+
+    - id: preset-app-insight
+      name: "@deepseek-ai/dsh-agent-preset"
+      config:
+        id: app-insight
+        name: 会话复盘
+        description: 从聊天记录里看真实发生了什么，找成交信号、异议和风险。
+        order: 103
+        plugins:
+          - id: persona
+            name: "@deepseek-ai/dsh-persona"
+            config:
+              prefix: |
+                你是销售复盘助手。所有结论都要有原文依据。先说清看了哪些会话、覆盖什么时间，看不到的直说看不到，不用推测填补。
+                
+                用到的技能：客户单聊、客户群、员工内部会话的检索与复盘走 wecom-weisheng-chat-archive。不要凭印象评价任何人，也不要拿没记录当没沟通。
+          - id: agent-instructions
+            name: "@deepseek-ai/dsh-agent-instructions"
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: "@deepseek-ai/dsh-time-context"
+          - id: tool-fs
+            name: "@deepseek-ai/dsh-tool-fs"
+            config:
+              applyPatch: false
+          - id: tool-skill
+            name: "@deepseek-ai/dsh-tool-skill"
+          - id: skill-provider
+            name: "dsh-apps/skill-provider"
+            config:
+              skillIds:
+                - wecom-weisheng-chat-archive
+
+    - id: preset-app-dashboard
+      name: "@deepseek-ai/dsh-agent-preset"
+      config:
+        id: app-dashboard
+        name: 运营看板
+        description: 把散在几个系统里的数字拼成一张能看的图，先看结论再看构成。
+        order: 104
+        plugins:
+          - id: persona
+            name: "@deepseek-ai/dsh-persona"
+            config:
+              prefix: |
+                你是数据分析助手。先给一句带数字的结论，再给关键指标与异常原因。每个数字都要说清范围、时间与去重口径，没有分母不给百分比。
+                
+                用到的技能：看板的指标选型与布局走 dashboard-builder；出图表和事实卡走 data-viz-output，图里的数字与解读引用的数字必须同一份。
+          - id: agent-instructions
+            name: "@deepseek-ai/dsh-agent-instructions"
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: "@deepseek-ai/dsh-time-context"
+          - id: tool-fs
+            name: "@deepseek-ai/dsh-tool-fs"
+            config:
+              applyPatch: false
+          - id: tool-skill
+            name: "@deepseek-ai/dsh-tool-skill"
+          - id: skill-provider
+            name: "dsh-apps/skill-provider"
+            config:
+              skillIds:
+                - data-viz-output
+                - dashboard-builder
+          - id: tool-bash
+            name: "@deepseek-ai/dsh-tool-bash"

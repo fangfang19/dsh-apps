@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "name": "employee-sales-review",
+ "display_name": "销售员工过程复盘",
+ "description": "按员工统计客户沟通覆盖，并分析关键推进、承诺履行、客户风险和辅导建议。",
+ "dimension": "employee",
+ "data_modes": [
+  "messages"
+ ],
+ "evidence_mode": "per_field",
+ "conversation_types": [
+  "single",
+  "group"
+ ],
+ "metrics": [
+  "message_count",
+  "conversation_count",
+  "customer_message_count",
+  "employee_message_count",
+  "active_days",
+  "first_active_time",
+  "last_active_time"
+ ],
+ "semantic_fields": [
+  {
+   "name": "key_progress",
+   "description": "员工推动成交、试用、方案或交付的关键进展",
+   "evidence_required": true
+  },
+  {
+   "name": "commitment_delivery",
+   "description": "员工承诺及是否按约完成",
+   "evidence_required": true
+  },
+  {
+   "name": "high_risk_customers",
+   "description": "可明确归属给该员工跟进的高风险客户",
+   "evidence_required": true
+  },
+  {
+   "name": "coaching_advice",
+   "description": "基于具体行为的辅导建议",
+   "evidence_required": true
+  }
+ ],
+ "decision_questions": [
+  "员工沟通覆盖和量是否正常，哪些客户该跟没跟？",
+  "承诺兑现了吗，有没有客户因此产生风险？",
+  "该给谁什么辅导，优先级是什么？"
+ ]
+}

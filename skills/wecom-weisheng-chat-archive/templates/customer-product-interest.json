@@ -1,0 +1,55 @@
+{
+ "schema_version": 1,
+ "name": "customer-product-interest",
+ "display_name": "客户需求与产品兴趣",
+ "description": "按客户汇总单聊和客户群中的明确需求、关注产品、购买信号、异议和下一步。",
+ "dimension": "customer",
+ "data_modes": [
+  "messages"
+ ],
+ "evidence_mode": "per_field",
+ "conversation_types": [
+  "single",
+  "group"
+ ],
+ "metrics": [
+  "message_count",
+  "conversation_count",
+  "active_days",
+  "first_active_time",
+  "last_active_time",
+  "message_type_distribution"
+ ],
+ "semantic_fields": [
+  {
+   "name": "interested_products",
+   "description": "客户明确关注或询问的产品与功能",
+   "evidence_required": true
+  },
+  {
+   "name": "needs",
+   "description": "明确需求及其业务背景",
+   "evidence_required": true
+  },
+  {
+   "name": "buying_signals",
+   "description": "试用、报价、采购、决策或上线信号",
+   "evidence_required": true
+  },
+  {
+   "name": "objections",
+   "description": "价格、能力、时间、信任或竞争方面的异议",
+   "evidence_required": true
+  },
+  {
+   "name": "next_action",
+   "description": "已约定动作与建议动作分开表达；已约定部分必须有证据",
+   "evidence_required": true
+  }
+ ],
+ "decision_questions": [
+  "客户明确关注什么产品/功能，需求背景是什么？",
+  "客户离成交还差什么（异议、决策、时间）？",
+  "下一步动作是什么、谁负责、何时完成？"
+ ]
+}

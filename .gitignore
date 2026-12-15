@@ -1,0 +1,23 @@
+# 技能运行时缓存：含 access_token / identity / 拉取过的文档，不能进仓库
+.cache/
+**/.cache/
+logs/
+**/logs/
+*.log
+*.tgz
+
+# 内部配置包导出，只用于生成 apps/registry.json，不对外
+sources/
+
+# 依赖与系统
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp

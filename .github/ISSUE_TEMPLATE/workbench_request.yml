@@ -1,0 +1,88 @@
+name: 加一个工作台
+description: 想把自己业务场景做成工作台、并入这个包时用这个
+title: "[工作台] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        自己的工作台放自己机器上直接用就行，不用提 issue。想并进这个包、跟着发布一起走才需要走这里。
+
+        建议先自己跑通：在 `apps/` 放一份 JSON，执行 `npm run build`，重启 dsh 看卡片和入口是否正常。字段写法见 [docs/publishing.md](https://github.com/fangfang19/dsh-apps/blob/main/docs/publishing.md)。
+
+  - type: input
+    id: name
+    attributes:
+      label: 工作台名称
+      description: 会出现卡片上，建议 2 到 8 个字
+      placeholder: 客户回访助手
+    validations:
+      required: true
+
+  - type: input
+    id: app-id
+    attributes:
+      label: 标识
+      description: 小写字母、数字、连字符。会用在预制 id 和存档文件名上，建好之后不好改
+      placeholder: customer-revisit
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 谁在什么场景下用
+      description: 说清用的人是谁、要解决的具体问题。不要写"提升效率"这类，写具体动作
+      placeholder: |
+        用户：门店运营
+        场景：大促后三天内，把没复购的客户挑出来逐个回访
+    validations:
+      required: true
+
+  - type: textarea
+    id: persona
+    attributes:
+      label: 人设与口径
+      description: 定语气和判断标准，不写具体任务
+      placeholder: 你是门店运营助手。先给结论再展开。取不到数据时说清是权限、未开通还是未采集。
+    validations:
+      required: true
+
+  - type: textarea
+    id: starters
+    attributes:
+      label: 入口提问
+      description: 进来第一句会点什么。写用户真会说的话，不要写功能名。至少一条
+      placeholder: |
+        这周该回访谁？——按最近 30 天没复购筛一遍，给出名单和每人一句开场话术
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tools
+    attributes:
+      label: 需要的工具
+      description: 内容类工作台不要开执行命令
+      multiple: true
+      options:
+        - 读写文件（fs）
+        - 调用技能（skill）
+        - 执行命令（bash）
+    validations:
+      required: true
+
+  - type: textarea
+    id: skills
+    attributes:
+      label: 依赖的技能或外部接口
+      description: 用到随包技能就写技能名。要调外部接口的话，说明是哪个接口、凭据由谁提供
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 已在本地跑通 `npm run build`，卡片和入口都正常
+          required: true
+        - label: 内容里没有真实客户信息、凭据或密钥，示例数据都是编的
+          required: true

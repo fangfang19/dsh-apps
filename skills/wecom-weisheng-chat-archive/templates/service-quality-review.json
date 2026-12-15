@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "name": "service-quality-review",
+ "display_name": "客户服务质量复盘",
+ "description": "按员工统计单聊响应情况，并分析问题理解、解决状态、承诺履行和服务改进。",
+ "dimension": "employee",
+ "data_modes": [
+  "messages"
+ ],
+ "evidence_mode": "per_field",
+ "conversation_types": [
+  "single"
+ ],
+ "metrics": [
+  "message_count",
+  "conversation_count",
+  "active_days",
+  "single_chat_reply_metrics",
+  "first_active_time",
+  "last_active_time"
+ ],
+ "semantic_fields": [
+  {
+   "name": "service_summary",
+   "description": "主要服务事项及处理结果",
+   "evidence_required": true
+  },
+  {
+   "name": "unresolved_issues",
+   "description": "结合完整上下文确认的未闭环问题",
+   "evidence_required": true
+  },
+  {
+   "name": "commitment_delivery",
+   "description": "员工承诺、期限和完成情况",
+   "evidence_required": true
+  },
+  {
+   "name": "customer_sentiment",
+   "description": "有客户原话支持的客户情绪和态度",
+   "evidence_required": true
+  },
+  {
+   "name": "improvement_actions",
+   "description": "基于具体行为的服务改进动作",
+   "evidence_required": true
+  }
+ ],
+ "decision_questions": [
+  "响应速度如何（首响/中位/P90/未回复轮次）？",
+  "哪些问题没闭环，客户情绪是否有原话支撑的负面信号？",
+  "改进动作是什么、谁负责？"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "name": "customer-handover",
+ "display_name": "客户交接摘要",
+ "description": "按客户生成换人跟进所需的交接摘要：关键沟通节点、进行中事项、承诺、风险与接手第一步。",
+ "decision_questions": [
+  "接手客户时必知的关键事项是什么？",
+  "有哪些进行中事项、承诺和风险需要交接？",
+  "接手后第一步动作是什么？"
+ ],
+ "dimension": "customer",
+ "data_modes": [
+  "messages"
+ ],
+ "evidence_mode": "per_field",
+ "conversation_types": [
+  "single",
+  "group"
+ ],
+ "metrics": [
+  "message_count",
+  "conversation_count",
+  "active_days",
+  "first_active_time",
+  "last_active_time"
+ ],
+ "semantic_fields": [
+  {
+   "name": "key_moments",
+   "description": "关键沟通节点：成交、方案、承诺、重要变更（含原话）",
+   "evidence_required": true
+  },
+  {
+   "name": "ongoing_items",
+   "description": "进行中事项与当前状态",
+   "evidence_required": true
+  },
+  {
+   "name": "commitments",
+   "description": "双方承诺与期限（未约定期限写未约定）",
+   "evidence_required": true
+  },
+  {
+   "name": "risks",
+   "description": "需要交接给下一位跟进人的风险",
+   "evidence_required": true
+  },
+  {
+   "name": "next_step",
+   "description": "接手后第一步建议动作",
+   "evidence_required": true
+  }
+ ]
+}

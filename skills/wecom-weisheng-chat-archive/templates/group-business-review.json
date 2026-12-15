@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "name": "group-business-review",
+ "display_name": "客户群经营复盘",
+ "description": "按客户群统计活跃与参与情况，并分析主要事项、状态、待办、风险和机会。",
+ "dimension": "group",
+ "data_modes": [
+  "messages"
+ ],
+ "evidence_mode": "per_field",
+ "conversation_types": [
+  "group"
+ ],
+ "metrics": [
+  "message_count",
+  "customer_message_count",
+  "employee_message_count",
+  "customer_participant_count",
+  "employee_participant_count",
+  "active_days",
+  "first_active_time",
+  "last_active_time",
+  "message_type_distribution"
+ ],
+ "semantic_fields": [
+  {
+   "name": "summary",
+   "description": "群内主要业务事项、进展和结果",
+   "evidence_required": true
+  },
+  {
+   "name": "current_status",
+   "description": "当前业务状态及判断依据",
+   "evidence_required": true
+  },
+  {
+   "name": "todo",
+   "description": "未完成动作、明确责任人与期限",
+   "evidence_required": true
+  },
+  {
+   "name": "risk",
+   "description": "具体风险、等级和可能影响",
+   "evidence_required": true
+  },
+  {
+   "name": "opportunity",
+   "description": "已出现的产品、服务、续费或扩展机会",
+   "evidence_required": true
+  },
+  {
+   "name": "top_topics",
+   "description": "群内高频话题与客户共性诉求（含典型客户原话）",
+   "evidence_required": true
+  },
+  {
+   "name": "customer_concerns",
+   "description": "客户反复提及的疑问、顾虑或不满（含典型原话）",
+   "evidence_required": true
+  }
+ ],
+ "decision_questions": [
+  "哪些群在活跃、哪些沉默，活跃是否集中在少数群？",
+  "群内在推进哪些事项，哪些卡住、哪些有风险？",
+  "客户在群内关心什么话题、有哪些共性诉求或机会？",
+  "有哪些未闭环的待办，谁负责、期限是什么？"
+ ]
+}

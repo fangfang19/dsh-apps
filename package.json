@@ -1,0 +1,103 @@
+{
+  "name": "dsh-apps",
+  "version": "1.0.0",
+  "description": "工作台生态 for DeepSeek Harness: turn any business scenario into a one-click installable workbench with its own persona, tools, knowledge and starter questions. 把业务场景做成可安装的工作台，左侧导航一键进入。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./skill-provider": {
+      "default": "./lib/skill-provider.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "apps/*.json",
+    "apps/schema",
+    "skills",
+    "docs",
+    "assets",
+    "screenshots",
+    "scripts/build.mjs",
+    "scripts/pack-guard.mjs",
+    "scripts/test-save.mjs",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "cordis.patch.yml",
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "apps",
+    "workbench",
+    "agent-preset",
+    "marketplace"
+  ],
+  "dsh": {
+    "name": "工作台",
+    "category": "ui",
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ]
+    }
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "license": "MIT",
+  "author": "fangfang19",
+  "homepage": "https://www.wshoto.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fangfang19/dsh-apps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fangfang19/dsh-apps/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "guard": "node scripts/pack-guard.mjs",
+    "prepack": "node scripts/pack-guard.mjs",
+    "test:save": "node scripts/test-save.mjs",
+    "avatars": "python3 scripts/avatars.py",
+    "shots": "python3 scripts/avatars.py && python3 scripts/shots.py",
+    "test:form": "python3 scripts/test-form-ui.py",
+    "test:reload": "python3 scripts/test-reload.py"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-agent-instructions": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-agent-preset": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-persona": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-time-context": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-bash": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-fs": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-skill": "0.2.2-rc.5"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-agent-instructions": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-agent-preset": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-persona": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-time-context": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-bash": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-fs": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-skill": "0.2.2-rc.5"
+  }
+}
